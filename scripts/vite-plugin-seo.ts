@@ -229,7 +229,7 @@ function llmsTxt(): string {
     [
       'Projekte',
       '/#projects',
-      'eDienstplanReload (Android, Jetpack Compose, Material 3), FiveM Development (Lua, C#, FXServer, ND_Core, NUI), diese Website (React, TypeScript, Vite, Tailwind CSS) sowie weitere Arbeiten aus den Bereichen Server, Linux und Systemoptimierung.',
+      'Berichtly (Android/Kotlin, optional eigener Server mit TypeScript, Node.js, PostgreSQL), FiveM Development (Lua, C#, FXServer, ND_Core, NUI) sowie weitere Arbeiten aus den Bereichen Server, Linux und Systemoptimierung.',
     ],
     ['GitHub', '/#github', 'Veröffentlichte Projekte und Scripts unter github.com/Pizzakaufen.'],
     ['Kontakt', '/#contact', 'Kontaktwege über GitHub, E-Mail, Discord (Pizzakaufen) und TikTok (@PizzakaufenPro).'],

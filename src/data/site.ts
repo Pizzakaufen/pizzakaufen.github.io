@@ -39,7 +39,7 @@ export const nav = [
 /** Kurzprofil als Datenliste — erscheint im Hero und im Bereich „Über mich“. */
 export const profileFacts = [
   { label: 'Name', value: identity.fullName },
-  { label: 'Profilnamen', value: identity.nicknames.join(' · ') },
+  { label: 'Profilname', value: identity.nicknames.join(' · ') },
   { label: 'Alter', value: `${currentAge()} Jahre (${birthDateFormatted})` },
   { label: 'Ort', value: identity.location },
   { label: 'Sprachen', value: identity.languages.join(' · ') },
@@ -58,7 +58,7 @@ export const focusAreas = [
   },
   {
     title: 'Android & Web',
-    text: 'Die Dienstplan-App eDienstplanReload mit Jetpack Compose sowie Webprojekte mit React und Vite.',
+    text: 'Die Ausbildungs-App Berichtly (Kotlin, Jetpack Compose) mit eigenem Server sowie Webprojekte mit React und Vite.',
   },
   {
     title: 'Technik & Systeme',
