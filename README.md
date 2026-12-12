@@ -23,9 +23,9 @@ vorliegen und deshalb nicht geraten werden:
 
 | Wert                        | Datei                       | Marker                     |
 | --------------------------- | --------------------------- | -------------------------- |
-| Repo-Links der Projekte     | `src/data/projects.ts`      | `PLATZHALTER`              |
+| Repo-Link eDienstplanReload | `src/data/projects.ts`      | `PLATZHALTER` (noch privat)|
 | Anschrift (Impressum)       | `src/pages/Imprint.tsx`     | `[STRASSE …]`, `[PLZ …]`   |
-| Hoster, Anschrift (Datenschutz) | `src/pages/Privacy.tsx` | `[HOSTER EINTRAGEN]` u. a. |
+| Anschrift (Datenschutz)     | `src/pages/Privacy.tsx`     | `[ADRESSE EINTRAGEN]`      |
 | Profilbild (optional)       | `src/assets/`               | noch nicht vorhanden       |
 
 ## Wo die persönlichen Daten liegen

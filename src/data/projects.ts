@@ -68,6 +68,7 @@ export const projects: Project[] = [
     ],
     tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
     status: 'Aktiv',
+    github: 'https://github.com/Pizzakaufen/pizzakaufen.github.io',
   },
   {
     name: 'Weitere Arbeiten',

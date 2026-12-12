@@ -56,6 +56,16 @@ export function useReducedMotion() {
   return { reduced, toggleMotion };
 }
 
+/** Aktive Sektion über Scroll-Position — Fallback ohne IntersectionObserver. */
+function sectionFromScroll(sections: HTMLElement[]): string | null {
+  const marker = window.scrollY + window.innerHeight * 0.35;
+  let current: HTMLElement | null = null;
+  for (const section of sections) {
+    if (section.offsetTop <= marker) current = section;
+  }
+  return current?.id ?? sections[0]?.id ?? null;
+}
+
 /** Markiert den aktiven Navigationspunkt beim Scrollen. */
 export function useActiveSection(ids: readonly string[]) {
   const [active, setActive] = useState(ids[0] ?? '');
@@ -65,7 +75,22 @@ export function useActiveSection(ids: readonly string[]) {
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
 
-    if (!sections.length || typeof IntersectionObserver === 'undefined') return;
+    if (!sections.length) return;
+
+    const syncFromScroll = () => {
+      const next = sectionFromScroll(sections);
+      if (next) setActive(next);
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      syncFromScroll();
+      window.addEventListener('scroll', syncFromScroll, { passive: true });
+      window.addEventListener('resize', syncFromScroll);
+      return () => {
+        window.removeEventListener('scroll', syncFromScroll);
+        window.removeEventListener('resize', syncFromScroll);
+      };
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
