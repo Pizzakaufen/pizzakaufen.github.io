@@ -1,13 +1,13 @@
 {
-  "name": "Hagen — Developer & Technik-Enthusiast",
+  "name": "Hagen Böttcher — Developer & Creator",
   "short_name": "Hagen",
-  "description": "Persönliche Website von Hagen: Softwareentwicklung, Webentwicklung, FiveM und Android-Projekte.",
+  "description": "Persönliche Website von Hagen Böttcher: Softwareentwicklung, Webentwicklung, FiveM und Android-Projekte.",
   "lang": "de",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0b0c0e",
-  "theme_color": "#0b0c0e",
+  "background_color": "#e8edf2",
+  "theme_color": "#e8edf2",
   "icons": [
     { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png" },

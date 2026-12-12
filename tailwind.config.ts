@@ -17,15 +17,16 @@ export default {
         'accent-soft': 'var(--accent-soft)',
       },
       fontFamily: {
-        sans: ['Satoshi', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Syne', 'Outfit', 'system-ui', 'sans-serif'],
+        sans: ['Outfit', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       borderRadius: {
-        card: '1.125rem',
-        pill: '999px',
+        card: '1rem',
+        control: '0.625rem',
       },
       maxWidth: {
-        content: '68rem',
+        content: '72rem',
       },
     },
   },

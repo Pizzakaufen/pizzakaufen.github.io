@@ -6,13 +6,11 @@ import { CloseIcon, MenuIcon, MoonIcon, MotionIcon, SunIcon } from './Icons';
 import { useActiveSection, useReducedMotion, useScrolled, type Theme } from '../hooks/usePreferences';
 
 const navIds = nav.map((n) => n.id);
-/** stabile Referenz, damit der Observer-Effekt nicht bei jedem Render neu läuft */
 const noIds: string[] = [];
 
 type Props = {
   theme: Theme;
   onToggleTheme: () => void;
-  /** Auf welcher Seite die Navigation steht — bestimmt die Link-Ziele. */
   pageKey: PageKey;
 };
 
@@ -24,7 +22,6 @@ export function Navbar({ theme, onToggleTheme, pageKey }: Props) {
   const active = useActiveSection(isHome ? navIds : noIds);
   const { reduced, toggleMotion } = useReducedMotion();
 
-  // Scroll sperren, solange das Mobile-Menü offen ist + ESC schließt
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
@@ -44,14 +41,14 @@ export function Navbar({ theme, onToggleTheme, pageKey }: Props) {
           : scrolled
             ? 'var(--color-nav)'
             : 'transparent',
-        backdropFilter: scrolled || open ? 'blur(16px) saturate(150%)' : 'none',
-        WebkitBackdropFilter: scrolled || open ? 'blur(16px) saturate(150%)' : 'none',
+        backdropFilter: scrolled || open ? 'blur(14px) saturate(140%)' : 'none',
+        WebkitBackdropFilter: scrolled || open ? 'blur(14px) saturate(140%)' : 'none',
         borderBottom: `1px solid ${scrolled || open ? 'var(--color-border)' : 'transparent'}`,
       }}
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-[color:var(--accent-color)] focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-[var(--radius-md)] focus:bg-[color:var(--accent-color)] focus:px-4 focus:py-2 focus:text-[color:var(--btn-primary-text)]"
       >
         Zum Inhalt springen
       </a>
@@ -65,15 +62,17 @@ export function Navbar({ theme, onToggleTheme, pageKey }: Props) {
           className="flex items-center gap-2.5 text-[color:var(--color-text)]"
           aria-label="Zur Startseite"
         >
-          <Logo size={30} />
-          <span className="font-medium tracking-tight" style={{ fontSize: 'var(--text-sm)' }}>
+          <Logo size={28} />
+          <span
+            className="font-display font-semibold tracking-tight"
+            style={{ fontSize: 'var(--text-sm)' }}
+          >
             {identity.fullName}
           </span>
         </a>
 
-        {/* Desktop-Navigation */}
         <nav aria-label="Hauptnavigation" className="hidden md:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5">
             {nav.map((item) => {
               const isActive = isHome && active === item.id;
               return (
@@ -81,7 +80,7 @@ export function Navbar({ theme, onToggleTheme, pageKey }: Props) {
                   <a
                     href={item.id === 'home' ? urls.home : urls.section(item.id)}
                     aria-current={isActive ? 'page' : undefined}
-                    className="relative inline-block rounded-full px-3.5 py-2 transition-colors"
+                    className="relative inline-block rounded-[var(--radius-md)] px-3.5 py-2 transition-colors"
                     style={{
                       fontSize: 'var(--text-sm)',
                       color: isActive ? 'var(--color-text)' : 'var(--color-text-muted)',
@@ -116,14 +115,13 @@ export function Navbar({ theme, onToggleTheme, pageKey }: Props) {
             aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="grid h-11 w-11 place-items-center rounded-full border border-[color:var(--color-border)] text-[color:var(--color-text)] transition-colors hover:bg-[color:var(--color-surface-2)] md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-[var(--radius-md)] border border-[color:var(--color-border)] text-[color:var(--color-text)] transition-colors hover:bg-[color:var(--color-surface-2)] md:hidden"
           >
             {open ? <CloseIcon /> : <MenuIcon />}
           </button>
         </div>
       </div>
 
-      {/* Mobile-Menü */}
       <div
         id="mobile-menu"
         hidden={!open}
@@ -137,7 +135,7 @@ export function Navbar({ theme, onToggleTheme, pageKey }: Props) {
                 <a
                   href={item.id === 'home' ? urls.home : urls.section(item.id)}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-[52px] items-center justify-between rounded-2xl px-4 text-[color:var(--color-text)] transition-colors hover:bg-[color:var(--color-surface-2)]"
+                  className="flex min-h-[52px] items-center justify-between rounded-[var(--radius-md)] px-4 text-[color:var(--color-text)] transition-colors hover:bg-[color:var(--color-surface-2)]"
                   style={{ fontSize: 'var(--text-base)' }}
                 >
                   {item.label}
@@ -172,7 +170,7 @@ function IconButton({
       title={label}
       aria-label={label}
       aria-pressed={pressed}
-      className="grid h-11 w-11 place-items-center rounded-full border border-[color:var(--color-border)] transition-colors hover:bg-[color:var(--color-surface-2)]"
+      className="grid h-10 w-10 place-items-center rounded-[var(--radius-md)] border border-[color:var(--color-border)] transition-colors hover:bg-[color:var(--color-surface-2)]"
       style={{ color: pressed ? 'var(--accent-color)' : 'var(--color-text-muted)' }}
     >
       {children}

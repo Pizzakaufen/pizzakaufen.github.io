@@ -1,4 +1,4 @@
-import { LegalPage, TodoNote } from '../components/LegalPage';
+import { LegalPage } from '../components/LegalPage';
 import { handles, identity, links } from '../config/site.config';
 
 export default function Privacy() {
@@ -9,16 +9,11 @@ export default function Privacy() {
       heading="Datenschutzerklärung"
       intro="Diese Website ist eine statische Seite ohne Nutzerkonten, Formulare und ohne Analyse-Tracking."
     >
-      <TodoNote>
-        Noch zu ergänzen: die Anschrift des Verantwortlichen. Straße, Hausnummer und PLZ liegen
-        im Projekt nicht vor und dürfen nicht geraten werden — bitte in{' '}
-        <code> src/pages/Privacy.tsx </code> eintragen.
-      </TodoNote>
-
       <section aria-labelledby="verantwortlicher">
         <h2 id="verantwortlicher">Verantwortlicher</h2>
         <p>
-          {identity.fullName}, [ADRESSE EINTRAGEN], {identity.locality}
+          {identity.fullName}, <span className="placeholder-gap">Anschrift wird ergänzt</span>,{' '}
+          {identity.locality}
           <br />
           E-Mail: <a href={links.email}>{handles.email}</a>
         </p>
@@ -48,18 +43,18 @@ export default function Privacy() {
       <section aria-labelledby="fonts">
         <h2 id="fonts">Externe Schriftarten</h2>
         <p>
-          Die Schriftarten Satoshi (Fontshare) und JetBrains Mono (Google Fonts) werden von den
-          Servern der jeweiligen Anbieter geladen. Dabei wird die IP-Adresse an den Anbieter
-          übertragen. Wer das vermeiden möchte, kann die Schriftarten selbst hosten; ein Hinweis
-          dazu steht in der README des Projekts.
+          Die Schriftarten Syne, Outfit und JetBrains Mono werden von Google Fonts geladen. Dabei
+          wird die IP-Adresse an Google übertragen. Wer das vermeiden möchte, kann die Schriftarten
+          selbst hosten; ein Hinweis dazu steht in der README des Projekts.
         </p>
       </section>
 
       <section aria-labelledby="externe-links">
         <h2 id="externe-links">Externe Links</h2>
         <p>
-          Verlinkungen zu GitHub und Discord werden erst beim Klick aufgerufen. Anschließend gelten
-          die Datenschutzbestimmungen der jeweiligen Anbieter.
+          Verlinkungen zu GitHub und TikTok werden erst beim Klick aufgerufen. Anschließend gelten
+          die Datenschutzbestimmungen der jeweiligen Anbieter. Der Discord-Benutzername wird nur
+          angezeigt und nicht verlinkt.
         </p>
       </section>
 

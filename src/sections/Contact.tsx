@@ -6,7 +6,6 @@ import { SectionHeading } from '../components/SectionHeading';
 type Channel = {
   label: string;
   value: string;
-  /** ohne href wird der Eintrag nur angezeigt, nicht verlinkt */
   href?: string;
   hint?: string;
   Icon: typeof GitHubIcon;
@@ -30,7 +29,7 @@ const channels: Channel[] = [
   {
     label: 'Discord',
     value: site.handles.discord,
-    hint: 'Benutzername',
+    hint: 'Benutzername — kein Direktlink',
     Icon: DiscordIcon,
   },
   {
@@ -44,7 +43,7 @@ const channels: Channel[] = [
 
 export function Contact() {
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section section-rule">
       <div className="container-page">
         <SectionHeading
           label="05 — Kontakt"
@@ -52,55 +51,51 @@ export function Contact() {
           text="Du möchtest mich kontaktieren oder mehr über meine Projekte erfahren?"
         />
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12">
           {channels.map(({ label, value, href, hint, Icon, external }, i) => {
-            const inner = (
+            const content = (
               <>
-                <span
-                  className="grid h-9 w-9 place-items-center rounded-full border border-[color:var(--color-border)] transition-colors group-hover:border-transparent"
-                  style={{ color: 'var(--accent-color)' }}
-                >
-                  <Icon width={17} height={17} />
+                <span className="flex items-center gap-3">
+                  <span style={{ color: 'var(--accent-color)' }}>
+                    <Icon width={18} height={18} />
+                  </span>
+                  <span className="font-display font-semibold">{label}</span>
                 </span>
-                <span className="mt-5">
-                  <span className="block font-medium" style={{ fontSize: 'var(--text-base)' }}>
-                    {label}
-                  </span>
-                  <span
-                    className="mt-0.5 block break-words font-mono text-[color:var(--color-text-muted)]"
-                    style={{ fontSize: 'var(--text-xs)' }}
-                  >
-                    {value}
-                    {hint ? (
-                      <span className="text-[color:var(--color-text-faint)]"> · {hint}</span>
-                    ) : null}
-                  </span>
+                <span
+                  className="font-mono text-[color:var(--color-text-muted)]"
+                  style={{ fontSize: 'var(--text-xs)' }}
+                >
+                  {value}
+                  {hint ? (
+                    <span className="text-[color:var(--color-text-faint)]"> · {hint}</span>
+                  ) : null}
                 </span>
               </>
             );
 
-            const cardClass = 'card group flex h-full min-h-[104px] flex-col justify-between p-5 sm:p-6';
+            const rowClass =
+              'stack-row group items-center transition-colors hover:text-[color:var(--accent-color)] sm:grid-cols-[12rem_1fr]';
 
             return (
-              <Reveal key={label} delay={i * 80}>
+              <Reveal key={label} delay={i * 60} as="li">
                 {href ? (
                   <a
                     href={href}
                     {...(external ? { target: '_blank', rel: 'noopener noreferrer me' } : {})}
-                    className={cardClass}
+                    className={rowClass}
                     aria-label={`${label}: ${value}`}
                   >
-                    {inner}
+                    {content}
                   </a>
                 ) : (
-                  <div className={cardClass} aria-label={`${label}: ${value}`}>
-                    {inner}
+                  <div className={rowClass} aria-label={`${label}: ${value}`}>
+                    {content}
                   </div>
                 )}
               </Reveal>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

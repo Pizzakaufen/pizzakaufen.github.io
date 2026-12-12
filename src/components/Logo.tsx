@@ -1,4 +1,4 @@
-/** Individuelles Monogramm — zwei Stämme mit versetzter Querachse ("H"). */
+/** Monogramm „H“ — zwei Stämme mit geneigter Querachse. */
 export function Logo({ size = 28 }: { size?: number }) {
   return (
     <svg
@@ -10,23 +10,23 @@ export function Logo({ size = 28 }: { size?: number }) {
       aria-label="Logo Hagen"
     >
       <rect
-        x="0.75"
-        y="0.75"
-        width="30.5"
-        height="30.5"
-        rx="8.5"
+        x="1"
+        y="1"
+        width="30"
+        height="30"
+        rx="7"
         stroke="currentColor"
-        strokeOpacity="0.18"
+        strokeOpacity="0.16"
       />
-      <g stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-        <path d="M10 9v14" />
-        <path d="M22 9v14" />
+      <g stroke="currentColor" strokeWidth="2.15" strokeLinecap="square">
+        <path d="M10.5 9v14" />
+        <path d="M21.5 9v14" />
       </g>
       <path
-        d="M10 17.5 22 14.5"
+        d="M10.5 16.8h11"
         stroke="var(--accent-color)"
-        strokeWidth="2.2"
-        strokeLinecap="round"
+        strokeWidth="2.15"
+        strokeLinecap="square"
       />
     </svg>
   );

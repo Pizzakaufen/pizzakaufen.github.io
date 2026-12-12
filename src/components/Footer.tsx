@@ -17,7 +17,7 @@ export function Footer({ pageKey }: { pageKey: PageKey }) {
         <div>
           <div className="flex items-center gap-2.5">
             <Logo size={26} />
-            <span className="font-medium" style={{ fontSize: 'var(--text-base)' }}>
+            <span className="font-display font-semibold" style={{ fontSize: 'var(--text-base)' }}>
               {identity.fullName}
             </span>
           </div>

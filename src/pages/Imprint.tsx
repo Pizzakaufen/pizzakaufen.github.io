@@ -1,4 +1,4 @@
-import { LegalPage, TodoNote } from '../components/LegalPage';
+import { LegalPage } from '../components/LegalPage';
 import { handles, identity, links } from '../config/site.config';
 
 export default function Imprint() {
@@ -9,21 +9,14 @@ export default function Imprint() {
       heading="Impressum"
       intro="Anbieterkennzeichnung dieser Website nach § 5 DDG."
     >
-      <TodoNote>
-        Noch zu ergänzen: Straße, Hausnummer und Postleitzahl. Diese Angaben liegen nicht vor und
-        dürfen nicht geraten werden — bitte in <code> src/pages/Imprint.tsx </code> eintragen.
-      </TodoNote>
-
       <section aria-labelledby="anbieter">
         <h2 id="anbieter">Angaben gemäß § 5 DDG</h2>
         <address>
           {identity.fullName}
           <br />
-          [STRASSE UND HAUSNUMMER EINTRAGEN]
+          <span className="placeholder-gap">Anschrift wird ergänzt</span>
           <br />
-          [PLZ EINTRAGEN] {identity.locality}
-          <br />
-          Deutschland
+          {identity.locality}, Deutschland
         </address>
       </section>
 
@@ -31,16 +24,14 @@ export default function Imprint() {
         <h2 id="kontakt">Kontakt</h2>
         <p>
           E-Mail: <a href={links.email}>{handles.email}</a>
-          <br />
-          <span className="text-[color:var(--color-text-faint)]">
-            (Anschrift noch ergänzen — Platzhalter oben ersetzen)
-          </span>
         </p>
       </section>
 
       <section aria-labelledby="verantwortlich">
         <h2 id="verantwortlich">Verantwortlich für den Inhalt</h2>
-        <p>{identity.fullName}, Adresse wie oben.</p>
+        <p>
+          {identity.fullName}, {identity.locality}.
+        </p>
       </section>
 
       <section aria-labelledby="haftung">
