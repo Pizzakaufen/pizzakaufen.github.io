@@ -16,7 +16,7 @@ type Props = {
 
 export function Navbar({ theme, onToggleTheme, pageKey }: Props) {
   const [open, setOpen] = useState(false);
-  const scrolled = useScrolled(16);
+  const scrolled = useScrolled(12);
   const isHome = pageKey === 'home';
   const urls = internalLinks(pageKey);
   const active = useActiveSection(isHome ? navIds : noIds);
@@ -36,14 +36,10 @@ export function Navbar({ theme, onToggleTheme, pageKey }: Props) {
     <header
       className="fixed inset-x-0 top-0 z-50 transition-all duration-300"
       style={{
-        backgroundColor: open
-          ? 'var(--color-nav-strong)'
-          : scrolled
-            ? 'var(--color-nav)'
-            : 'transparent',
-        backdropFilter: scrolled || open ? 'blur(14px) saturate(140%)' : 'none',
-        WebkitBackdropFilter: scrolled || open ? 'blur(14px) saturate(140%)' : 'none',
-        borderBottom: `1px solid ${scrolled || open ? 'var(--color-border)' : 'transparent'}`,
+        backgroundColor: open || scrolled ? 'var(--color-nav-strong)' : 'transparent',
+        backdropFilter: open || scrolled ? 'blur(12px)' : 'none',
+        WebkitBackdropFilter: open || scrolled ? 'blur(12px)' : 'none',
+        borderBottom: `1px solid ${open || scrolled ? 'var(--color-border)' : 'transparent'}`,
       }}
     >
       <a
@@ -53,26 +49,16 @@ export function Navbar({ theme, onToggleTheme, pageKey }: Props) {
         Zum Inhalt springen
       </a>
 
-      <div
-        className="container-page flex items-center justify-between"
-        style={{ height: 'var(--nav-height)' }}
-      >
-        <a
-          href={urls.home}
-          className="flex items-center gap-2.5 text-[color:var(--color-text)]"
-          aria-label="Zur Startseite"
-        >
-          <Logo size={28} />
-          <span
-            className="font-display font-semibold tracking-tight"
-            style={{ fontSize: 'var(--text-sm)' }}
-          >
+      <div className="container-page flex items-center justify-between" style={{ height: 'var(--nav-height)' }}>
+        <a href={urls.home} className="flex items-center gap-2.5" aria-label="Zur Startseite">
+          <Logo size={26} />
+          <span className="font-display font-semibold tracking-tight" style={{ fontSize: 'var(--text-sm)' }}>
             {identity.fullName}
           </span>
         </a>
 
         <nav aria-label="Hauptnavigation" className="hidden md:block">
-          <ul className="flex items-center gap-0.5">
+          <ul className="flex items-center gap-1">
             {nav.map((item) => {
               const isActive = isHome && active === item.id;
               return (
@@ -80,7 +66,7 @@ export function Navbar({ theme, onToggleTheme, pageKey }: Props) {
                   <a
                     href={item.id === 'home' ? urls.home : urls.section(item.id)}
                     aria-current={isActive ? 'page' : undefined}
-                    className="relative inline-block rounded-[var(--radius-md)] px-3.5 py-2 transition-colors"
+                    className="inline-block rounded-[var(--radius-md)] px-3 py-2 transition-colors"
                     style={{
                       fontSize: 'var(--text-sm)',
                       color: isActive ? 'var(--color-text)' : 'var(--color-text-muted)',
@@ -115,33 +101,25 @@ export function Navbar({ theme, onToggleTheme, pageKey }: Props) {
             aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="grid h-10 w-10 place-items-center rounded-[var(--radius-md)] border border-[color:var(--color-border)] text-[color:var(--color-text)] transition-colors hover:bg-[color:var(--color-surface-2)] md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-[var(--radius-md)] border border-[color:var(--color-border)] md:hidden"
           >
             {open ? <CloseIcon /> : <MenuIcon />}
           </button>
         </div>
       </div>
 
-      <div
-        id="mobile-menu"
-        hidden={!open}
-        className="md:hidden"
-        style={{ borderTop: '1px solid var(--color-border)' }}
-      >
+      <div id="mobile-menu" hidden={!open} className="border-t border-[color:var(--color-border)] md:hidden">
         <nav aria-label="Mobile Navigation" className="container-page py-4">
-          <ul className="flex flex-col gap-1">
-            {nav.map((item) => (
+          <ul className="flex flex-col">
+            {nav.map((item, i) => (
               <li key={item.id}>
                 <a
                   href={item.id === 'home' ? urls.home : urls.section(item.id)}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-[52px] items-center justify-between rounded-[var(--radius-md)] px-4 text-[color:var(--color-text)] transition-colors hover:bg-[color:var(--color-surface-2)]"
-                  style={{ fontSize: 'var(--text-base)' }}
+                  className="flex min-h-[52px] items-center justify-between border-b border-[color:var(--color-border)]"
                 >
                   {item.label}
-                  <span className="mono-label">
-                    {String(nav.indexOf(item) + 1).padStart(2, '0')}
-                  </span>
+                  <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
                 </a>
               </li>
             ))}
@@ -170,7 +148,7 @@ function IconButton({
       title={label}
       aria-label={label}
       aria-pressed={pressed}
-      className="grid h-10 w-10 place-items-center rounded-[var(--radius-md)] border border-[color:var(--color-border)] transition-colors hover:bg-[color:var(--color-surface-2)]"
+      className="grid h-10 w-10 place-items-center rounded-[var(--radius-md)] border border-[color:var(--color-border)] transition-colors hover:bg-[color:var(--accent-soft)]"
       style={{ color: pressed ? 'var(--accent-color)' : 'var(--color-text-muted)' }}
     >
       {children}

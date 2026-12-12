@@ -7,6 +7,7 @@ export default {
     extend: {
       colors: {
         bg: 'var(--color-bg)',
+        paper: 'var(--color-paper)',
         surface: 'var(--color-surface)',
         'surface-2': 'var(--color-surface-2)',
         border: 'var(--color-border)',
@@ -17,16 +18,15 @@ export default {
         'accent-soft': 'var(--accent-soft)',
       },
       fontFamily: {
-        display: ['Syne', 'Outfit', 'system-ui', 'sans-serif'],
-        sans: ['Outfit', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['"Bricolage Grotesque"', 'Figtree', 'system-ui', 'sans-serif'],
+        sans: ['Figtree', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       borderRadius: {
-        card: '1rem',
-        control: '0.625rem',
+        control: '0.5rem',
       },
       maxWidth: {
-        content: '72rem',
+        content: '74rem',
       },
     },
   },

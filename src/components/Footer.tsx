@@ -9,30 +9,17 @@ export function Footer({ pageKey }: { pageKey: PageKey }) {
   const urls = internalLinks(pageKey);
 
   return (
-    <footer
-      className="border-t border-[color:var(--color-border)]"
-      style={{ paddingBlock: 'var(--space-12)' }}
-    >
-      <div className="container-page grid gap-10 sm:grid-cols-[1.2fr_1fr_1fr]">
+    <footer className="band" style={{ paddingBlock: 'clamp(3rem, 8vw, 5rem)' }}>
+      <div className="container-page grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5">
-            <Logo size={26} />
-            <span className="font-display font-semibold" style={{ fontSize: 'var(--text-base)' }}>
-              {identity.fullName}
-            </span>
+            <Logo size={24} />
+            <span className="font-display font-semibold">{identity.fullName}</span>
           </div>
-          <p
-            className="mt-3 text-[color:var(--color-text-muted)]"
-            style={{ fontSize: 'var(--text-sm)', maxWidth: '34ch' }}
-          >
+          <p className="mt-4 max-w-[32ch] text-[color:var(--color-text-muted)]" style={{ fontSize: 'var(--text-sm)' }}>
             {identity.role} aus {identity.locality} · online als {identity.nicknames.join(' und ')}
           </p>
-          <p
-            className="mt-4 text-[color:var(--color-text-faint)]"
-            style={{ fontSize: 'var(--text-xs)' }}
-          >
-            © 2026 {identity.fullName}. Alle Rechte vorbehalten.
-          </p>
+          <p className="mono-label mt-6">© 2026 {identity.fullName}</p>
         </div>
 
         <nav aria-label="Footer-Navigation">
@@ -52,22 +39,12 @@ export function Footer({ pageKey }: { pageKey: PageKey }) {
           <p className="mono-label">Profile & Rechtliches</p>
           <ul className="mt-4 space-y-2.5" style={{ fontSize: 'var(--text-sm)' }}>
             <li>
-              <a
-                href={site.links.github}
-                target="_blank"
-                rel="noopener noreferrer me"
-                className={linkClass}
-              >
+              <a href={site.links.github} target="_blank" rel="noopener noreferrer me" className={linkClass}>
                 GitHub
               </a>
             </li>
             <li>
-              <a
-                href={site.links.tiktok}
-                target="_blank"
-                rel="noopener noreferrer me"
-                className={linkClass}
-              >
+              <a href={site.links.tiktok} target="_blank" rel="noopener noreferrer me" className={linkClass}>
                 TikTok
               </a>
             </li>
