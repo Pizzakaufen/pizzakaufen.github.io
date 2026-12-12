@@ -10,9 +10,9 @@ export default function Privacy() {
       intro="Diese Website ist eine statische Seite ohne Nutzerkonten, Formulare und ohne Analyse-Tracking."
     >
       <TodoNote>
-        Noch zu ergänzen: Name des Hosters sowie die Anschrift des Verantwortlichen.
-        Diese Angaben liegen im Projekt nicht vor — bitte in <code> src/pages/Privacy.tsx </code>{' '}
-        eintragen und die Erklärung an die tatsächlich eingesetzten Dienste anpassen.
+        Noch zu ergänzen: die Anschrift des Verantwortlichen. Straße, Hausnummer und PLZ liegen
+        im Projekt nicht vor und dürfen nicht geraten werden — bitte in{' '}
+        <code> src/pages/Privacy.tsx </code> eintragen.
       </TodoNote>
 
       <section aria-labelledby="verantwortlicher">
@@ -27,10 +27,12 @@ export default function Privacy() {
       <section aria-labelledby="hosting">
         <h2 id="hosting">Hosting und Server-Logfiles</h2>
         <p>
-          Diese Website wird bei [HOSTER EINTRAGEN] gehostet. Beim Aufruf werden technisch
-          notwendige Daten verarbeitet: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser
-          und Betriebssystem. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO — berechtigtes
-          Interesse an einem sicheren und störungsfreien Betrieb.
+          Diese Website wird über GitHub Pages bereitgestellt (Anbieter: GitHub, Inc., 88 Colin P
+          Kelly Jr Street, San Francisco, CA 94107, USA; in der EU vertreten durch GitHub B.V.,
+          Keplerstraat 252, 1017 DZ Amsterdam, Niederlande). Beim Aufruf werden technisch notwendige
+          Daten verarbeitet: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und
+          Betriebssystem. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse
+          an einem sicheren und störungsfreien Betrieb.
         </p>
       </section>
 
