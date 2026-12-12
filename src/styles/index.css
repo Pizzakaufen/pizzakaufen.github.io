@@ -164,10 +164,20 @@
       background-color 0.3s ease;
   }
 
-  a.card:hover,
-  .card-interactive:hover {
+  a.card:hover {
     border-color: var(--accent-ring);
     background: var(--color-surface-2);
+  }
+
+  .card-interactive {
+    transition:
+      border-color 0.3s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card-interactive:hover {
+    border-color: var(--accent-ring);
+    transform: translateY(-2px);
   }
 
   .btn {
