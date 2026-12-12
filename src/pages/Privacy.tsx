@@ -45,7 +45,7 @@ export default function Privacy() {
         <p>
           Die Schriftarten Syne, Outfit und JetBrains Mono werden von Google Fonts geladen. Dabei
           wird die IP-Adresse an Google übertragen. Wer das vermeiden möchte, kann die Schriftarten
-          selbst hosten; ein Hinweis dazu steht in der README des Projekts.
+          lokal hosten und die externen Font-Links in den HTML-Dateien ersetzen.
         </p>
       </section>
 
