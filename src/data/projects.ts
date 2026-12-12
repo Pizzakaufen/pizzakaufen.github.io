@@ -28,19 +28,18 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: 'eDienstplanReload',
+    name: 'Berichtly',
     description:
-      'Persönliche Weiterentwicklung einer Dienstplan-App für die Verwaltung und Darstellung von Arbeitszeiten und Dienstplänen — mit einem modernen, an One UI orientierten Android-Design.',
+      'Android-App für Tages- und Wochenberichte in der Ausbildung — lokal nutzbar, mit optionalem eigenem Server für Synchronisation über mehrere Geräte.',
     details: [
-      'Oberfläche orientiert an One UI 8.5 und Android 16',
-      'Dark Mode, Light Mode und eigene Themes',
-      'Lokale Speicherung offline nutzbar',
-      'Server- und API-Komponenten aus früheren Versionen',
-      'Weiterentwicklung der Dienstplan- und Benutzerfunktionen',
+      'Tages- und Wochenberichte mit Profil, Betrieb und Ausbildungsdaten',
+      'Offline-fähig auf dem Gerät; Sync über Berichtly Server',
+      'Eigenes Linux-Backend mit REST-API, Auth und Mehrgeräte-Sync',
+      'Betrieb selbst gehostet (Node.js, PostgreSQL, Nginx) — ohne Cloud-Zwang',
     ],
-    tech: ['Android', 'Jetpack Compose', 'Material 3', 'Offline-Speicherung', 'API'],
+    tech: ['Kotlin', 'Android', 'Jetpack Compose', 'TypeScript', 'Node.js', 'PostgreSQL'],
     status: 'In Weiterentwicklung',
-    // PLATZHALTER: Repo-Link eintragen, sobald das Repository öffentlich ist
+    github: 'https://github.com/Pizzakaufen/BerichtlyServer',
     featured: true,
   },
   {
@@ -56,19 +55,6 @@ export const projects: Project[] = [
     tech: ['Lua', 'C#', 'FiveM', 'FXServer', 'ND_Core', 'NUI', 'HTML', 'CSS', 'JavaScript'],
     status: 'Laufende Entwicklung',
     featured: true,
-  },
-  {
-    name: 'Diese Website',
-    description:
-      'Meine persönliche Website: statisch gebaut, ohne Tracking, mit Dark und Light Mode und einer zentralen Konfiguration für Inhalte und Metadaten.',
-    details: [
-      'React mit TypeScript, gebaut mit Vite',
-      'Tailwind CSS mit eigenen Design-Tokens',
-      'Eigene Seiten für Impressum, Datenschutz und 404',
-    ],
-    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
-    status: 'Aktiv',
-    github: 'https://github.com/Pizzakaufen/pizzakaufen.github.io',
   },
   {
     name: 'Weitere Arbeiten',

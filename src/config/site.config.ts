@@ -40,8 +40,8 @@ export const identity = {
   name: 'Hagen Böttcher',
   /** Kurzform für Logo, Footer und Navigation */
   siteName: 'Hagen Böttcher',
-  /** Profilnamen, unter denen ich online unterwegs bin */
-  nicknames: ['NanoPizza', 'DexPizza'],
+  /** Profilname, unter dem ich online unterwegs bin */
+  nicknames: ['Pizzakaufen'],
   role: 'Developer & Creator',
   roleLong: 'Developer & Creator aus Dresden',
   birthDate: '2006-09-12',
@@ -121,8 +121,8 @@ export const pages: PageMeta[] = [
     file: 'index.html',
     title: 'Hagen Böttcher — Developer & Creator aus Dresden',
     description:
-      'Persönliche Website von Hagen Böttcher (NanoPizza) aus Dresden: Softwareentwicklung mit C# und .NET, FiveM-Ressourcen mit Lua und ND_Core, die Android-App eDienstplanReload sowie Webprojekte mit React und Vite.',
-    heading: 'Hallo, ich bin Hagen.',
+      'Persönliche Website von Hagen Böttcher (Pizzakaufen) aus Dresden: Softwareentwicklung mit C# und .NET, FiveM-Ressourcen mit Lua und ND_Core, die Android-App Berichtly sowie Webprojekte mit React und Vite.',
+    heading: 'Hagen Böttcher',
     indexable: true,
     priority: 1.0,
     changefreq: 'monthly',

@@ -23,7 +23,7 @@ vorliegen und deshalb nicht geraten werden:
 
 | Wert                        | Datei                       | Hinweis                    |
 | --------------------------- | --------------------------- | -------------------------- |
-| Repo-Link eDienstplanReload | `src/data/projects.ts`      | Repo noch privat           |
+| Repo-Link Berichtly (App)   | `src/data/projects.ts`      | App privat; Server verlinkt |
 | Anschrift (Impressum)       | `src/pages/Imprint.tsx`     | Platzhalter „wird ergänzt“ |
 | Anschrift (Datenschutz)     | `src/pages/Privacy.tsx`     | Platzhalter „wird ergänzt“ |
 | Profilbild (optional)       | `src/assets/`               | noch nicht vorhanden       |
