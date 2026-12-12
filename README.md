@@ -21,11 +21,11 @@ Projekte, GitHub, Discord, E-Mail, TikTok) sind vollständig eingetragen — zen
 `src/config/site.config.ts` und `src/data/`. Offen sind nur noch diese Angaben, die nicht
 vorliegen und deshalb nicht geraten werden:
 
-| Wert                        | Datei                       | Marker                     |
+| Wert                        | Datei                       | Hinweis                    |
 | --------------------------- | --------------------------- | -------------------------- |
-| Repo-Link eDienstplanReload | `src/data/projects.ts`      | `PLATZHALTER` (noch privat)|
-| Anschrift (Impressum)       | `src/pages/Imprint.tsx`     | `[STRASSE …]`, `[PLZ …]`   |
-| Anschrift (Datenschutz)     | `src/pages/Privacy.tsx`     | `[ADRESSE EINTRAGEN]`      |
+| Repo-Link eDienstplanReload | `src/data/projects.ts`      | Repo noch privat           |
+| Anschrift (Impressum)       | `src/pages/Imprint.tsx`     | Platzhalter „wird ergänzt“ |
+| Anschrift (Datenschutz)     | `src/pages/Privacy.tsx`     | Platzhalter „wird ergänzt“ |
 | Profilbild (optional)       | `src/assets/`               | noch nicht vorhanden       |
 
 ## Wo die persönlichen Daten liegen
@@ -121,6 +121,6 @@ im Quelltext vorhanden.
 
 ## Datenschutz-Hinweis
 
-Satoshi wird von Fontshare und JetBrains Mono von Google Fonts geladen. Wer keine externen
-Requests möchte, kann die Schriften herunterladen, in `public/fonts/` legen und die beiden
-`<link rel="stylesheet">`-Zeilen in den HTML-Dateien durch eigene `@font-face`-Regeln ersetzen.
+Syne, Outfit und JetBrains Mono werden von Google Fonts geladen. Wer keine externen
+Requests möchte, kann die Schriften herunterladen, in `public/fonts/` legen und die
+`<link rel="stylesheet">`-Zeile in den HTML-Dateien durch eigene `@font-face`-Regeln ersetzen.

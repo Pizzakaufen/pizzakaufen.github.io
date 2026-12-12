@@ -19,12 +19,12 @@ function safeSet(key: string, value: string) {
   }
 }
 
-/** Dark Mode ist Standard; Light Mode optional per Toggle. */
+/** Light Mode ist Standard; Dark Mode optional per Toggle. */
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {
     const stored = safeGet('theme');
     if (stored === 'light' || stored === 'dark') return stored;
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {

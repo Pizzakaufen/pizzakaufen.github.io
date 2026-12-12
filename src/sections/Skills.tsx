@@ -4,7 +4,7 @@ import { SectionHeading } from '../components/SectionHeading';
 
 export function Skills() {
   return (
-    <section id="skills" className="section">
+    <section id="skills" className="section section-rule">
       <div className="container-page">
         <SectionHeading
           label="02 — Stack"
@@ -12,12 +12,24 @@ export function Skills() {
           text="Technologien, mit denen ich regelmäßig arbeite — ohne Prozentbalken, dafür ehrlich sortiert."
         />
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-12">
           {skillGroups.map((group, i) => (
-            <Reveal key={group.group} delay={i * 80}>
-              <div className="card h-full p-5 sm:p-6">
-                <h3 className="mono-label">{group.group}</h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
+            <Reveal key={group.group} delay={i * 60}>
+              <div className="stack-row py-6">
+                <div>
+                  <h3 className="font-display font-semibold" style={{ fontSize: 'var(--text-base)' }}>
+                    {group.group}
+                  </h3>
+                  {group.note ? (
+                    <p
+                      className="mt-1 text-[color:var(--color-text-faint)]"
+                      style={{ fontSize: 'var(--text-xs)' }}
+                    >
+                      {group.note}
+                    </p>
+                  ) : null}
+                </div>
+                <ul className="flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <li key={item}>
                       <span className="badge">{item}</span>

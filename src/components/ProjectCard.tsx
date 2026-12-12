@@ -11,12 +11,18 @@ const statusColor: Record<Project['status'], string> = {
 
 export function ProjectCard({ project }: { project: Project }) {
   const { name, description, details, tech, status, github, demo, featured } = project;
+  const interactive = Boolean(github || demo);
 
   return (
-    <article className="card flex h-full flex-col p-6 sm:p-7">
+    <article
+      className={`flex h-full flex-col border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 sm:p-7 ${
+        interactive ? 'card-interactive' : ''
+      }`}
+      style={{ borderRadius: 'var(--radius-lg)' }}
+    >
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <h3
-          className="font-bold"
+          className="font-display font-bold"
           style={{ fontSize: featured ? 'var(--text-lg)' : 'var(--text-base)' }}
         >
           {name}
@@ -46,7 +52,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {details.map((detail) => (
             <li key={detail} className="flex gap-2.5">
               <span
-                className="mt-[0.5em] h-1 w-1 shrink-0 rounded-full"
+                className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full"
                 style={{ background: 'var(--accent-color)' }}
                 aria-hidden="true"
               />
@@ -64,7 +70,7 @@ export function ProjectCard({ project }: { project: Project }) {
         ))}
       </ul>
 
-      {(github || demo) && (
+      {interactive && (
         <div className="mt-6 flex flex-wrap gap-2.5 pt-1">
           {github && (
             <a
