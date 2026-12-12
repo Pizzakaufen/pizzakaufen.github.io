@@ -43,9 +43,9 @@ export default function Privacy() {
       <section aria-labelledby="fonts">
         <h2 id="fonts">Externe Schriftarten</h2>
         <p>
-          Die Schriftarten Syne, Outfit und JetBrains Mono werden von Google Fonts geladen. Dabei
-          wird die IP-Adresse an Google übertragen. Wer das vermeiden möchte, kann die Schriftarten
-          lokal hosten und die externen Font-Links in den HTML-Dateien ersetzen.
+          Die Schriftarten Bricolage Grotesque, Figtree und IBM Plex Mono werden von Google Fonts
+          geladen. Dabei wird die IP-Adresse an Google übertragen. Wer das vermeiden möchte, kann
+          die Schriftarten lokal hosten und die externen Font-Links in den HTML-Dateien ersetzen.
         </p>
       </section>
 

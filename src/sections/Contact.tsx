@@ -2,13 +2,14 @@ import { site } from '../data/site';
 import { DiscordIcon, GitHubIcon, MailIcon, TikTokIcon } from '../components/Icons';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
+import type { SVGProps } from 'react';
 
 type Channel = {
   label: string;
   value: string;
   href?: string;
   hint?: string;
-  Icon: typeof GitHubIcon;
+  Icon: (p: SVGProps<SVGSVGElement>) => JSX.Element;
   external?: boolean;
 };
 
@@ -29,7 +30,7 @@ const channels: Channel[] = [
   {
     label: 'Discord',
     value: site.handles.discord,
-    hint: 'Benutzername — kein Direktlink',
+    hint: 'Benutzername',
     Icon: DiscordIcon,
   },
   {
@@ -43,7 +44,7 @@ const channels: Channel[] = [
 
 export function Contact() {
   return (
-    <section id="contact" className="section section-rule">
+    <section id="contact" className="section band">
       <div className="container-page">
         <SectionHeading
           label="05 — Kontakt"
@@ -51,9 +52,9 @@ export function Contact() {
           text="Du möchtest mich kontaktieren oder mehr über meine Projekte erfahren?"
         />
 
-        <ul className="mt-12">
+        <ul className="mt-14">
           {channels.map(({ label, value, href, hint, Icon, external }, i) => {
-            const content = (
+            const row = (
               <>
                 <span className="flex items-center gap-3">
                   <span style={{ color: 'var(--accent-color)' }}>
@@ -73,24 +74,18 @@ export function Contact() {
               </>
             );
 
-            const rowClass =
-              'stack-row group items-center transition-colors hover:text-[color:var(--accent-color)] sm:grid-cols-[12rem_1fr]';
-
             return (
-              <Reveal key={label} delay={i * 60} as="li">
+              <Reveal key={label} delay={i * 45} as="li">
                 {href ? (
                   <a
                     href={href}
                     {...(external ? { target: '_blank', rel: 'noopener noreferrer me' } : {})}
-                    className={rowClass}
-                    aria-label={`${label}: ${value}`}
+                    className="index-row transition-colors hover:text-[color:var(--accent-color)] md:!grid-cols-[12rem_1fr]"
                   >
-                    {content}
+                    {row}
                   </a>
                 ) : (
-                  <div className={rowClass} aria-label={`${label}: ${value}`}>
-                    {content}
-                  </div>
+                  <div className="index-row md:!grid-cols-[12rem_1fr]">{row}</div>
                 )}
               </Reveal>
             );

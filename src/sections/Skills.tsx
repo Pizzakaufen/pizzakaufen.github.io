@@ -4,7 +4,7 @@ import { SectionHeading } from '../components/SectionHeading';
 
 export function Skills() {
   return (
-    <section id="skills" className="section section-rule">
+    <section id="skills" className="section band band-alt">
       <div className="container-page">
         <SectionHeading
           label="02 — Stack"
@@ -12,10 +12,10 @@ export function Skills() {
           text="Technologien, mit denen ich regelmäßig arbeite — ohne Prozentbalken, dafür ehrlich sortiert."
         />
 
-        <div className="mt-12">
+        <div className="mt-14">
           {skillGroups.map((group, i) => (
-            <Reveal key={group.group} delay={i * 60}>
-              <div className="stack-row py-6">
+            <Reveal key={group.group} delay={i * 45}>
+              <div className="index-row md:!grid-cols-[14rem_minmax(0,1fr)]">
                 <div>
                   <h3 className="font-display font-semibold" style={{ fontSize: 'var(--text-base)' }}>
                     {group.group}
@@ -29,13 +29,12 @@ export function Skills() {
                     </p>
                   ) : null}
                 </div>
-                <ul className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <li key={item}>
-                      <span className="badge">{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                <p
+                  className="font-mono text-[color:var(--color-text-muted)]"
+                  style={{ fontSize: 'var(--text-sm)', letterSpacing: '0.02em' }}
+                >
+                  {group.items.join('  ·  ')}
+                </p>
               </div>
             </Reveal>
           ))}
