@@ -34,6 +34,16 @@ export default function Imprint() {
         </p>
       </section>
 
+      <section aria-labelledby="angebot">
+        <h2 id="angebot">Art des Angebots</h2>
+        <p>
+          Diese Website ist eine persönliche Informationsseite. Es werden hier keine Waren oder
+          bezahlten Dienste verkauft, keine Abonnements angeboten und keine Zahlungen
+          entgegengenommen. Es fallen keine versteckten Gebühren an. Bewertungen oder Testimonials
+          werden nicht dargestellt.
+        </p>
+      </section>
+
       <section aria-labelledby="haftung">
         <h2 id="haftung">Haftung für Inhalte und Links</h2>
         <p>
@@ -47,8 +57,9 @@ export default function Imprint() {
         <h2 id="urheberrecht">Urheberrecht</h2>
         <p>
           Die auf dieser Website veröffentlichten Inhalte und Werke unterliegen dem deutschen
-          Urheberrecht. Vervielfältigung oder Verbreitung außerhalb der gesetzlich erlaubten Fälle
-          bedürfen der Zustimmung des Autors.
+          Urheberrecht. Favicons und das Social-Share-Bild sind eigene Grafiken. Vervielfältigung
+          oder Verbreitung außerhalb der gesetzlich erlaubten Fälle bedürfen der Zustimmung des
+          Autors.
         </p>
       </section>
     </LegalPage>

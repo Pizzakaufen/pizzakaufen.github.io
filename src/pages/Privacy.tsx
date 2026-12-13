@@ -7,7 +7,7 @@ export default function Privacy() {
       pageKey="privacy"
       breadcrumb="Datenschutz"
       heading="Datenschutzerklärung"
-      intro="Diese Website ist eine statische Seite ohne Nutzerkonten, Formulare und ohne Analyse-Tracking."
+      intro="Diese Website ist eine statische Informationsseite ohne Nutzerkonten, ohne Formulare, ohne Newsletter und ohne Analyse-Tracking. Es werden nur die technisch notwendigen Daten verarbeitet."
     >
       <section aria-labelledby="verantwortlicher">
         <h2 id="verantwortlicher">Verantwortlicher</h2>
@@ -27,25 +27,38 @@ export default function Privacy() {
           Keplerstraat 252, 1017 DZ Amsterdam, Niederlande). Beim Aufruf werden technisch notwendige
           Daten verarbeitet: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und
           Betriebssystem. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse
-          an einem sicheren und störungsfreien Betrieb.
+          an einem sicheren und störungsfreien Betrieb. Es werden keine Nutzerprofile für Werbung
+          oder Analyse gebildet.
         </p>
       </section>
 
       <section aria-labelledby="cookies">
-        <h2 id="cookies">Cookies und Tracking</h2>
+        <h2 id="cookies">Cookies und lokale Speicherung</h2>
         <p>
-          Es werden keine Analyse- oder Tracking-Cookies gesetzt. Die Einstellungen für Farbschema
-          und reduzierte Animationen werden ausschließlich lokal im Browser (localStorage)
-          gespeichert und nicht an einen Server übertragen.
+          Es werden keine Cookies gesetzt — weder Tracking- noch Marketing-Cookies. Deshalb wird
+          auch kein Cookie-Einwilligungsbanner angezeigt. Theme- und Animations-Einstellungen werden
+          ausschließlich lokal im Browser (<code>localStorage</code>) gespeichert und nicht an einen
+          Server übertragen. Du kannst diese Einträge jederzeit über die Browser-Einstellungen
+          löschen.
+        </p>
+      </section>
+
+      <section aria-labelledby="datenminimierung">
+        <h2 id="datenminimierung">Datenminimierung</h2>
+        <p>
+          Es gibt keine Registrierung, keine Kontaktformulare und keinen Warenkorb. Es werden keine
+          Bestell-, Zahlungs- oder Kontodaten erhoben. Kontakt erfolgt nur über die angegebenen
+          externen Kanäle (z.&nbsp;B. E-Mail), wenn du sie selbst nutzt.
         </p>
       </section>
 
       <section aria-labelledby="fonts">
-        <h2 id="fonts">Externe Schriftarten</h2>
+        <h2 id="fonts">Externe Schriftarten (Drittanbieter)</h2>
         <p>
           Die Schriftarten Bricolage Grotesque, Figtree und IBM Plex Mono werden von Google Fonts
-          geladen. Dabei wird die IP-Adresse an Google übertragen. Wer das vermeiden möchte, kann
-          die Schriftarten lokal hosten und die externen Font-Links in den HTML-Dateien ersetzen.
+          geladen. Dabei wird deine IP-Adresse an Google (USA) übertragen. Rechtsgrundlage ist Art. 6
+          Abs. 1 lit. f DSGVO. Wer das vermeiden möchte, kann die Schriftarten lokal hosten und die
+          externen Font-Links in den HTML-Dateien ersetzen.
         </p>
       </section>
 
@@ -58,12 +71,23 @@ export default function Privacy() {
         </p>
       </section>
 
-      <section aria-labelledby="rechte">
-        <h2 id="rechte">Deine Rechte</h2>
+      <section aria-labelledby="kinder">
+        <h2 id="kinder">Kinder und Jugendliche</h2>
+        <p>
+          Dieses Angebot richtet sich nicht an Kinder. Es werden keine personenbezogenen Daten von
+          Minderjährigen bewusst erhoben. Es gibt keine altersbezogenen Dienste oder Accounts.
+        </p>
+      </section>
+
+      <section aria-labelledby="loeschung">
+        <h2 id="loeschung">Auskunft und Löschung</h2>
         <p>
           Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
           Datenübertragbarkeit und Widerspruch sowie ein Beschwerderecht bei einer
-          Datenschutz-Aufsichtsbehörde.
+          Datenschutz-Aufsichtsbehörde. Anfragen zur Auskunft oder Löschung von Server-Logdaten
+          (soweit beim Hoster vorhanden und identifizierbar) kannst du per E-Mail an{' '}
+          <a href={links.email}>{handles.email}</a> richten. Lokale Einstellungen im Browser löscht
+          du selbst über die Speicher- bzw. Website-Daten des Browsers.
         </p>
       </section>
     </LegalPage>

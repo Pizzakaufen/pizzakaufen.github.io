@@ -32,6 +32,9 @@ jobs:
       - name: Abhängigkeiten installieren
         run: npm ci
 
+      - name: Abhängigkeiten auf bekannte Schwachstellen prüfen
+        run: npm audit --audit-level=high
+
       - name: Production-Build erstellen
         # SITE_URL bestimmt Canonical-Tags, Open Graph, sitemap.xml und llms.txt.
         # Eigene Domain? Dann hier die eigene Adresse eintragen.
