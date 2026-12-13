@@ -49,8 +49,9 @@
   --color-surface-2: #ffffff;
   --color-border: rgba(18, 20, 26, 0.1);
   --color-text: #12141a;
-  --color-text-muted: #4b5160;
-  --color-text-faint: #747b8a;
+  /* Kontrast ≥ 4.5:1 auf #f3f4f6 für Fließtext und Labels */
+  --color-text-muted: #3f4553;
+  --color-text-faint: #555b6a;
   --color-nav: rgba(243, 244, 246, 0.86);
   --color-nav-strong: rgba(243, 244, 246, 0.97);
   --hero-wash-a: #dbe4ff;
@@ -66,8 +67,9 @@
   --color-surface-2: rgba(255, 255, 255, 0.06);
   --color-border: rgba(232, 236, 244, 0.1);
   --color-text: #eef1f6;
-  --color-text-muted: #9aa3b5;
-  --color-text-faint: #6f788a;
+  /* Kontrast ≥ 4.5:1 auf #0e1117 */
+  --color-text-muted: #b4bccb;
+  --color-text-faint: #9aa3b5;
   --color-nav: rgba(14, 17, 23, 0.84);
   --color-nav-strong: rgba(14, 17, 23, 0.97);
   --hero-wash-a: #1e2a4a;
