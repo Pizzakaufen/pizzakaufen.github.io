@@ -28,7 +28,14 @@ export default function Privacy() {
           Daten verarbeitet: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und
           Betriebssystem. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse
           an einem sicheren und störungsfreien Betrieb. Es werden keine Nutzerprofile für Werbung
-          oder Analyse gebildet.
+          oder Analyse gebildet. Weitere Informationen findest du in der{' '}
+          <a
+            href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Datenschutzerklärung von GitHub
+          </a>.
         </p>
       </section>
 
@@ -79,12 +86,22 @@ export default function Privacy() {
         </p>
       </section>
 
+      <section aria-labelledby="email-kontakt">
+        <h2 id="email-kontakt">Kontakt per E-Mail</h2>
+        <p>
+          Wenn du mir eine E-Mail schreibst, verarbeite ich deine Angaben nur, um deine Anfrage zu
+          beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und lösche sie, wenn sie nicht mehr
+          benötigt werden.
+        </p>
+      </section>
+
       <section aria-labelledby="loeschung">
         <h2 id="loeschung">Auskunft und Löschung</h2>
         <p>
           Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
           Datenübertragbarkeit und Widerspruch sowie ein Beschwerderecht bei einer
-          Datenschutz-Aufsichtsbehörde. Anfragen zur Auskunft oder Löschung von Server-Logdaten
+          Datenschutz-Aufsichtsbehörde, zum Beispiel bei der Sächsischen Datenschutz- und
+          Transparenzbeauftragten. Anfragen zur Auskunft oder Löschung von Server-Logdaten
           (soweit beim Hoster vorhanden und identifizierbar) kannst du per E-Mail an{' '}
           <a href={links.email}>{handles.email}</a> richten. Lokale Einstellungen im Browser löscht
           du selbst über die Speicher- bzw. Website-Daten des Browsers.
